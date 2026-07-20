@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>田雪卓 · 品牌营销作品集</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@200;300;400;500;600&family=Cinzel:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --wine:#7A1A2E;--wine-deep:#4D0D1A;--wine-light:#9E3D52;
+  --gold:#C9A55C;--gold-light:#E8D5A3;--gold-pale:#F0E6CA;--gold-dim:#A68B4A;
+  --cream:#F7F3EC;--cream-dark:#EDE8DD;--ivory:#FAF8F4;
+  --text:#2C2226;--text-mid:#5C4F52;--text-light:#8A7D80;
+  --shadow:rgba(77,13,26,0.08);--shadow-strong:rgba(77,13,26,0.15);
+  --glass:rgba(250,248,244,0.6);--glass-border:rgba(201,165,92,0.15);
+  --transition-smooth:cubic-bezier(0.16,1,0.3,1)
+}
+html,body{height:100%;margin:0;font-family:'Inter',-apple-system,sans-serif;color:var(--text);font-weight:300;-webkit-font-smoothing:antialiased;background:var(--ivory)}
+img{max-width:100%;height:auto;display:block}
+a{text-decoration:none;color:inherit}
+::selection{background:var(--wine);color:var(--ivory)}
+/* SNAP */
+.slides{height:100vh;overflow-y:scroll;scroll-snap-type:y mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slide{min-height:100vh;scroll-snap-align:start;display:flex;align-items:center;position:relative;overflow:hidden;padding:48px 0}
+.slide::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 0.6s var(--transition-smooth);background:radial-gradient(ellipse at 50% 0%,rgba(201,165,92,0.03) 0%,transparent 60%)}
+.slide.active::after{opacity:1}
+/* SIDE NAV */
+.side-nav{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:999;display:flex;flex-direction:column;gap:10px;padding:12px 6px;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--glass-border);border-radius:16px}
+.side-nav a{width:8px;height:8px;border-radius:50%;background:rgba(166,139,74,0.2);transition:all 0.5s var(--transition-smooth);cursor:pointer;position:relative}
+.side-nav a::after{content:attr(data-label);position:absolute;right:16px;top:50%;transform:translateY(-50%) translateX(6px);font-size:9px;color:var(--text-light);letter-spacing:2px;white-space:nowrap;opacity:0;transition:all 0.3s;font-family:'Cinzel',serif;pointer-events:none}
+.side-nav a:hover::after{opacity:1;transform:translateY(-50%) translateX(0)}
+.side-nav a.active{background:var(--gold);transform:scale(1.4);box-shadow:0 0 12px rgba(201,165,92,0.5)}
+@media(max-width:768px){.side-nav{display:none}}
+/* PROGRESS */
+.progress{position:fixed;right:0;top:0;width:2px;height:100%;z-index:998;pointer-events:none}
+.progress-bar{width:100%;background:linear-gradient(to bottom,var(--gold-light),var(--gold),var(--gold-dim));transition:height 0.15s linear;position:relative}
+.progress-bar::after{content:'';position:absolute;bottom:-3px;left:-2.5px;width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold-dim)}
+/* CONTAINER */
+.container{max-width:1100px;margin:0 auto;padding:0 48px;width:100%;position:relative;z-index:1}
+@media(max-width:768px){.container{padding:0 20px}}
+/* TYPOGRAPHY */
+.sec-label{font-family:'Cinzel',serif;font-size:10px;letter-spacing:5px;text-transform:uppercase;color:var(--gold-dim);margin-bottom:10px;font-weight:400}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,44px);font-weight:600;line-height:1.15;color:var(--wine-deep)}
+.gold-line{width:50px;height:1px;background:var(--gold);margin:14px 0;position:relative;overflow:hidden}
+.gold-line::after{content:'';position:absolute;left:-100%;top:0;width:100%;height:100%;background:linear-gradient(90deg,transparent,var(--gold-light),transparent);animation:goldShimmer 3s ease-in-out infinite}
+@keyframes goldShimmer{0%{left:-100%}50%{left:100%}100%{left:100%}}
+.gold-line.c{margin:14px auto}
+/* ENTRANCE */
+.sc{opacity:0;transform:translateY(24px);transition:all 0.7s var(--transition-smooth)}
+.slide.active .sc{opacity:1;transform:translateY(0)}
+.stg>*{opacity:0;transform:translateY(14px);transition:all 0.5s var(--transition-smooth)}
+.slide.active .stg>*{opacity:1;transform:translateY(0)}
+.slide.active .stg>*:nth-child(1){transition-delay:0.02s}
+.slide.active .stg>*:nth-child(2){transition-delay:0.08s}
+.slide.active .stg>*:nth-child(3){transition-delay:0.14s}
+.slide.active .stg>*:nth-child(4){transition-delay:0.2s}
+.slide.active .stg>*:nth-child(5){transition-delay:0.26s}
+.slide.active .stg>*:nth-child(6){transition-delay:0.32s}
+.slide.active .stg>*:nth-child(7){transition-delay:0.38s}
+.slide.active .stg>*:nth-child(8){transition-delay:0.44s}
+.slide.active .stg>*:nth-child(9){transition-delay:0.5s}
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--wine-deep) 0%,var(--wine) 50%,var(--wine-light) 100%);text-align:center}
+.hero-inner{max-width:820px;margin:0 auto}
+.hero-name{font-family:'Playfair Display',serif;font-size:clamp(44px,7vw,80px);font-weight:700;color:var(--ivory);letter-spacing:3px;line-height:1.1;margin-bottom:6px;text-shadow:0 2px 30px rgba(0,0,0,0.2)}
+.hero-en{font-family:'Playfair Display',serif;font-size:clamp(16px,1.8vw,22px);font-style:italic;color:var(--gold-light);letter-spacing:4px;margin-bottom:14px}
+.hero-sub{font-family:'Playfair Display',serif;font-size:clamp(18px,2vw,26px);color:var(--gold-pale);margin-bottom:6px;font-weight:500}
+.hero-desc{font-size:clamp(12px,1vw,14px);color:rgba(232,213,163,0.7);line-height:1.7;max-width:600px;margin:0 auto 14px}
+.hero-line{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px auto}
+.hero-line span{width:40px;height:1px;background:linear-gradient(90deg,transparent,var(--gold-dim),transparent)}
+.hero-line i{width:5px;height:5px;transform:rotate(45deg);background:var(--gold);animation:diamondPulse 3s ease-in-out infinite}
+@keyframes diamondPulse{0%,100%{opacity:1;transform:rotate(45deg) scale(1)}50%{opacity:0.5;transform:rotate(45deg) scale(0.7)}}
+.hero-stats{display:flex;gap:20px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.hero-stat{text-align:center;padding:0 12px;background:rgba(255,255,255,0.04);border:1px solid rgba(201,165,92,0.08);border-radius:8px;padding:10px 18px;transition:all 0.4s;backdrop-filter:blur(4px)}
+.hero-stat:hover{background:rgba(255,255,255,0.08);border-color:rgba(201,165,92,0.2);transform:translateY(-2px)}
+.hero-stat .n{font-family:'Playfair Display',serif;font-size:clamp(22px,2.2vw,32px);font-weight:700;color:var(--gold);line-height:1}
+.hero-stat .l{font-size:10px;color:rgba(232,213,163,0.55);margin-top:4px;letter-spacing:1px}
+.hero-stat .d{width:14px;height:1px;background:linear-gradient(90deg,transparent,var(--gold-dim),transparent);margin:5px auto}
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+@media(max-width:768px){.about-grid{grid-template-columns:1fr;gap:28px}}
+.about-text p{font-size:clamp(13px,1vw,15px);color:var(--text-mid);margin-bottom:12px;line-height:2}
+.about-text .hl{color:var(--wine);font-weight:500;position:relative;display:inline-block}
+.about-photos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.about-photos{grid-template-columns:1fr}}
+.about-photos .fr{position:relative;overflow:hidden;background:var(--cream-dark);aspect-ratio:2/3;border-radius:4px;transition:transform 0.6s var(--transition-smooth),box-shadow 0.6s}
+.about-photos .fr:hover{transform:scale(1.02);box-shadow:0 12px 32px var(--shadow-strong)}
+.about-photos .fr:nth-child(2){aspect-ratio:1/1;margin-top:14px}
+.about-photos .fr img{width:100%;height:100%;object-fit:cover;transition:transform 0.8s var(--transition-smooth)}
+.about-photos .fr:hover img{transform:scale(1.08)}
+.about-photos .fr::after{content:'';position:absolute;inset:0;border:1px solid var(--gold-pale);pointer-events:none;border-radius:4px}
+/* STATS */
+.sd{background:linear-gradient(180deg,var(--wine-deep) 0%,var(--wine) 100%)}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center;margin:20px auto 0;max-width:800px}
+@media(max-width:768px){.stats-grid{grid-template-columns:repeat(2,1fr);gap:12px}}
+.stats-item{padding:18px 14px;border:1px solid rgba(201,165,92,0.1);border-radius:8px;transition:all 0.4s;background:rgba(255,255,255,0.02);backdrop-filter:blur(4px)}
+.stats-item:hover{border-color:var(--gold-dim);background:rgba(255,255,255,0.05);transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,0.15)}
+.stats-item .num{font-family:'Playfair Display',serif;font-size:clamp(34px,4.5vw,56px);font-weight:700;color:var(--gold);line-height:1;display:flex;align-items:baseline;justify-content:center;gap:3px}
+.stats-item .num .u{font-size:clamp(14px,1.5vw,20px);color:var(--gold-light)}
+.stats-item .lbl{font-size:clamp(11px,0.85vw,13px);color:rgba(232,213,163,0.5);margin-top:6px;letter-spacing:1px;line-height:1.4}
+.stats-item .d{width:14px;height:1px;background:linear-gradient(90deg,transparent,var(--gold-dim),transparent);margin:8px auto;transition:width 0.4s}
+.stats-item:hover .d{width:32px}
+/* NPI */
+.npi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0}
+@media(max-width:768px){.npi-grid{grid-template-columns:repeat(2,1fr)}}
+.npi-grid img{width:100%;height:auto;border:1px solid var(--gold-pale);border-radius:4px;cursor:pointer;transition:all 0.4s var(--transition-smooth)}
+.npi-grid img:hover{border-color:var(--gold);transform:scale(1.04);box-shadow:0 8px 20px var(--shadow)}
+/* CASE */
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;margin-top:16px}
+@media(max-width:768px){.case-grid{grid-template-columns:1fr;gap:18px}}
+.case-info .ct{font-family:'Cinzel',serif;font-size:10px;letter-spacing:4px;color:var(--gold-dim);margin-bottom:6px}
+.case-info h3{font-family:'Playfair Display',serif;font-size:clamp(20px,2.2vw,28px);font-weight:600;color:var(--wine-deep);margin-bottom:6px}
+.case-info .desc{font-size:clamp(13px,0.95vw,14px);color:var(--text-mid);line-height:1.8;margin-bottom:10px}
+.case-img{overflow:hidden;background:var(--cream-dark);border:1px solid var(--gold-pale);border-radius:4px;cursor:pointer;transition:all 0.4s var(--transition-smooth)}
+.case-img:hover{border-color:var(--gold);transform:scale(1.02);box-shadow:0 12px 28px var(--shadow)}
+.case-img img{width:100%;height:auto;transition:transform 0.6s var(--transition-smooth)}
+.case-img:hover img{transform:scale(1.05)}
+.case-res{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.case-res .r{padding:14px 8px;border:1px solid var(--gold-pale);border-radius:4px;text-align:center;transition:all 0.4s var(--transition-smooth)}
+.case-res .r:hover{border-color:var(--gold);transform:translateY(-4px);box-shadow:0 6px 16px var(--shadow)}
+.case-res .r .n{font-family:'Playfair Display',serif;font-size:clamp(22px,2.2vw,32px);font-weight:700;color:var(--wine);line-height:1}
+.case-res .r .l{font-size:11px;color:var(--text-mid);margin-top:3px}
+/* CAMPAIGN */
+.cam-head{margin-bottom:8px}
+.cam-head .ch{font-family:'Cinzel',serif;font-size:9px;letter-spacing:4px;color:var(--gold-dim);margin-bottom:3px}
+.cam-head h3{font-family:'Playfair Display',serif;font-size:clamp(20px,2.2vw,28px);font-weight:600;color:var(--wine-deep);margin-bottom:4px}
+.cam-head p{font-size:clamp(12px,0.9vw,14px);color:var(--text-mid);line-height:1.7;max-width:650px}
+.cam-head .hl{color:var(--wine);font-weight:500}
+.cam-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+@media(max-width:768px){.cam-grid{grid-template-columns:repeat(3,1fr)}}
+.cam-grid img{width:100%;height:auto;border:1px solid var(--gold-pale);border-radius:3px;cursor:pointer;transition:all 0.4s var(--transition-smooth)}
+.cam-grid img:hover{border-color:var(--gold);transform:scale(1.04);box-shadow:0 6px 16px var(--shadow);z-index:2;position:relative}
+/* BRAND */
+.brand-scroll{max-height:calc(100vh - 190px);overflow-y:auto;padding-right:8px;margin-top:10px}
+.brand-scroll::-webkit-scrollbar{width:3px}
+.brand-scroll::-webkit-scrollbar-track{background:transparent}
+.brand-scroll::-webkit-scrollbar-thumb{background:var(--gold-pale);border-radius:2px}
+.brand-sub{padding:18px 0;border-bottom:1px solid var(--gold-pale);transition:all 0.3s}
+.brand-sub:last-child{border-bottom:none}
+.brand-sub h3{font-family:'Playfair Display',serif;font-size:clamp(16px,1.8vw,20px);font-weight:600;color:var(--wine-deep);margin-bottom:5px;display:flex;align-items:center;gap:8px}
+.brand-sub h3 .n{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--wine);color:var(--ivory);font-size:10px;align-items:center;justify-content:center;font-family:'Cinzel',serif;transition:all 0.3s;flex-shrink:0}
+.brand-sub:hover h3 .n{background:var(--gold);transform:scale(1.1)}
+.brand-sub .txt{font-size:clamp(12px,0.9vw,14px);color:var(--text-mid);line-height:1.8;max-width:800px}
+.brand-sub .txt strong{color:var(--wine-deep)}
+.brand-g{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:8px}
+@media(max-width:768px){.brand-g{grid-template-columns:repeat(2,1fr)}}
+.brand-g img{width:100%;height:auto;border:1px solid var(--gold-pale);border-radius:3px;cursor:pointer;transition:all 0.4s var(--transition-smooth)}
+.brand-g img:hover{border-color:var(--gold);transform:scale(1.04);box-shadow:0 6px 12px var(--shadow)}
+.brand-g.g3{grid-template-columns:repeat(3,1fr)}
+.ego{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+@media(max-width:768px){.ego{grid-template-columns:1fr}}
+.ego>div{padding:12px;border:1px solid var(--gold-pale);border-radius:6px;transition:all 0.4s var(--transition-smooth)}
+.ego>div:hover{border-color:var(--gold);transform:translateY(-4px);box-shadow:0 8px 20px var(--shadow)}
+.ego h4{font-family:'Playfair Display',serif;font-size:13px;font-weight:600;color:var(--wine-deep);margin-bottom:3px}
+.ego p{font-size:11px;color:var(--text-mid);margin-bottom:5px}
+.ego img{width:100%;height:auto;border:1px solid var(--gold-pale);border-radius:3px}
+/* CONTACT */
+.contact{background:linear-gradient(135deg,var(--wine-deep),var(--wine));position:relative;text-align:center;padding:70px 0}
+.contact .container{position:relative;z-index:1}
+.c-title{font-family:'Playfair Display',serif;font-size:clamp(24px,3vw,38px);font-weight:600;color:var(--ivory);line-height:1.3;margin-bottom:8px;text-shadow:0 2px 20px rgba(0,0,0,0.15)}
+.c-sub{font-family:'Playfair Display',serif;font-size:clamp(14px,1.2vw,18px);font-style:italic;color:var(--gold-light);margin-bottom:20px}
+.contact p{font-size:clamp(12px,0.9vw,14px);color:rgba(232,213,163,0.65);margin:3px 0}
+.contact a{color:var(--gold-light);border-bottom:1px solid transparent;transition:all 0.3s}
+.contact a:hover{border-bottom-color:var(--gold-dim)}
+.c-cta{display:inline-block;margin-top:18px;padding:12px 40px;border:1px solid var(--gold-dim);color:var(--gold-light);font-size:10px;letter-spacing:4px;text-transform:uppercase;transition:all 0.4s var(--transition-smooth);position:relative;overflow:hidden;border-radius:2px}
+.c-cta::before{content:'';position:absolute;inset:0;background:var(--gold-dim);transform:translateY(100%);transition:transform 0.4s var(--transition-smooth)}
+.c-cta:hover::before{transform:translateY(0)}
+.c-cta span{position:relative;z-index:1;transition:color 0.3s}
+.c-cta:hover span{color:var(--wine-deep)}
+.c-footer{margin-top:24px;font-size:10px;color:rgba(201,165,92,0.25);letter-spacing:2px}
+/* LIGHTBOX */
+.lb{position:fixed;inset:0;z-index:9999;background:rgba(26,20,22,0.95);display:none;justify-content:center;align-items:center;padding:24px;cursor:zoom-out;backdrop-filter:blur(8px)}
+.lb.active{display:flex}
+.lb img{max-width:92%;max-height:92%;object-fit:contain;animation:lbIn 0.4s var(--transition-smooth)}
+@keyframes lbIn{from{opacity:0;transform:scale(0.9)}to{opacity:1;transform:scale(1)}}
+.lb-c{position:absolute;top:20px;right:20px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;color:var(--ivory);font-size:20px;cursor:pointer;opacity:0.5;border:1px solid rgba(255,255,255,0.12);border-radius:50%;transition:all 0.3s;background:rgba(0,0,0,0.2)}
+.lb-c:hover{opacity:1;border-color:var(--gold);transform:rotate(90deg)}
+
+/* TECH OVERLAY - scanning line on dark sections */
+.sd{position:relative}
+.sd::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,var(--wine-deep) 0%,var(--wine) 100%);opacity:0.5;z-index:0}
+.sd::after{content:'';position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold-dim),transparent);z-index:2;pointer-events:none;animation:scanLine 4s ease-in-out infinite;opacity:0.3}
+@keyframes scanLine{0%{top:0;opacity:0}10%{opacity:0.3}90%{opacity:0.3}100%{top:100%;opacity:0}}
+
+/* TECH GRID on dark sections */
+.sd .container::before{content:'';position:absolute;inset:-40px;background-image:linear-gradient(rgba(201,165,92,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(201,165,92,0.03) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:-1;mask-image:radial-gradient(ellipse at center,black 30%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at center,black 30%,transparent 70%)}
+
+/* GLOW EFFECTS */
+.glow-hover{transition:all 0.5s var(--transition-smooth)}
+.glow-hover:hover{box-shadow:0 0 20px rgba(201,165,92,0.15),0 0 40px rgba(201,165,92,0.05);border-color:var(--gold)}
+
+/* HERO AMBIENT GLOW */
+.hero{position:relative}
+.hero-ambient{position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(201,165,92,0.08) 0%,transparent 70%);pointer-events:none;z-index:1;transition:all 0.3s ease-out;transform:translate(-50%,-50%)}
+
+/* CARD TECH STYLE */
+.case-res .r,.stats-item,.ego>div{backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.case-res .r:hover,.stats-item:hover,.ego>div:hover{transform:translateY(-4px) scale(1.01)}
+
+/* PROGRESS GLOW */
+.progress-bar{box-shadow:0 0 6px rgba(201,165,92,0.3)}
+.progress-bar::after{animation:progressPulse 2s ease-in-out infinite}
+@keyframes progressPulse{0%,100%{box-shadow:0 0 6px var(--gold-dim)}50%{box-shadow:0 0 12px var(--gold)}}
+
+/* MAGNETIC BUTTON */
+.c-cta{transition:all 0.4s var(--transition-smooth)}
+.c-cta:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 8px 24px rgba(201,165,92,0.15)}
+
+/* STATS GLOW ON LOAD */
+.stats-item .num{text-shadow:0 0 10px rgba(201,165,92,0.1)}
+
+/* NAV DOT ACTIVE GLOW */
+.side-nav a.active{box-shadow:0 0 16px rgba(201,165,92,0.4),0 0 32px rgba(201,165,92,0.15)}
+
+/* SECTION DIVIDER GLOW */
+.slide:nth-child(even)::before{content:'';position:absolute;top:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,var(--gold-pale),transparent);z-index:2;opacity:0.3}
+
+/* IMAGE HOVER TECH STYLE */
+.cam-grid img,.npi-grid img,.brand-g img{position:relative}
+.cam-grid img::after,.npi-grid img::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent 60%,rgba(201,165,92,0.1));pointer-events:none;opacity:0;transition:opacity 0.3s}
+.cam-grid img:hover::after,.npi-grid img:hover::after{opacity:1}
+
+/* KEYBOARD HINT FLOATING */
+.kb-hint{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:997;padding:6px 14px;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--glass-border);border-radius:20px;font-size:9px;color:var(--text-light);letter-spacing:1px;display:flex;gap:8px;align-items:center;opacity:0;animation:fadeUp 1s 2s forwards}
+.kb-hint kbd{display:inline-block;padding:1px 5px;background:var(--cream-dark);border-radius:3px;font-size:8px;font-family:'Cinzel',serif;color:var(--text-mid);border:1px solid var(--gold-pale)}
+@media(max-width:768px){.kb-hint{display:none}}
+
+/* SECTION NUMBER TECH STYLE */
+.section-num{opacity:0.3;background:linear-gradient(180deg,var(--wine-light),transparent);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* GOLD LINE THICKER ON HOVER */
+.gold-line{transition:width 0.5s var(--transition-smooth)}
+.sec-title:hover+.gold-line,.slide.active .sec-title+.gold-line{width:80px}
+
+
+/* IMAGE HOVER EFFECTS */
+.cam-grid img,.npi-grid img,.brand-g img,.case-img img{position:relative;cursor:pointer}
+.cam-grid .gi,.cam-grid img{position:relative;overflow:hidden}
+.cam-grid img::after{display:none}
+
+/* HOVER OVERLAY */
+.img-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(201,165,92,0.12),transparent 50%);opacity:0;transition:opacity 0.4s var(--transition-smooth);pointer-events:none;z-index:1;border-radius:3px}
+.cam-grid img:hover+.img-overlay,.npi-grid img:hover+.img-overlay,.brand-g img:hover+.img-overlay{opacity:1}
+
+/* LIGHTBOX ENHANCED */
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--ivory);font-size:22px;cursor:pointer;opacity:0.3;border:1px solid rgba(255,255,255,0.1);border-radius:50%;transition:all 0.3s;background:rgba(0,0,0,0.3);z-index:10}
+.lb-nav:hover{opacity:0.8;border-color:var(--gold)}
+.lb-prev{left:24px}
+.lb-next{right:24px}
+.lb-counter{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);color:var(--ivory);font-size:11px;letter-spacing:2px;opacity:0.4;font-family:'Cinzel',serif}
+
+/* IMAGE STAGGER REVEAL */
+.cam-grid img,.npi-grid img{opacity:0;transform:translateY(10px);transition:opacity 0.6s var(--transition-smooth),transform 0.6s var(--transition-smooth)}
+.slide.active .cam-grid img,.slide.active .npi-grid img{opacity:1;transform:translateY(0)}
+.slide.active .cam-grid img:nth-child(1){transition-delay:0.1s}
+.slide.active .cam-grid img:nth-child(2){transition-delay:0.15s}
+.slide.active .cam-grid img:nth-child(3){transition-delay:0.2s}
+.slide.active .cam-grid img:nth-child(4){transition-delay:0.25s}
+.slide.active .cam-grid img:nth-child(5){transition-delay:0.3s}
+.slide.active .cam-grid img:nth-child(6){transition-delay:0.35s}
+.slide.active .cam-grid img:nth-child(7){transition-delay:0.4s}
+.slide.active .cam-grid img:nth-child(8){transition-delay:0.45s}
+.slide.active .npi-grid img:nth-child(1){transition-delay:0.1s}
+.slide.active .npi-grid img:nth-child(2){transition-delay:0.16s}
+.slide.active .npi-grid img:nth-child(3){transition-delay:0.22s}
+.slide.active .npi-grid img:nth-child(4){transition-delay:0.28s}
+
+
+/* TABLE OF CONTENTS */
+.toc{max-width:800px;margin:0 auto;width:100%}
+.toc-title{font-family:'Playfair Display',serif;font-size:clamp(24px,3vw,36px);font-weight:600;color:var(--wine-deep);margin-bottom:8px;text-align:center}
+.toc-sub{font-size:clamp(11px,0.9vw,13px);color:var(--text-mid);text-align:center;margin-bottom:32px;letter-spacing:2px}
+.toc-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:768px){.toc-grid{grid-template-columns:1fr}}
+.toc-item{display:flex;align-items:center;gap:16px;padding:18px 20px;border:1px solid var(--gold-pale);cursor:pointer;transition:all 0.4s var(--transition-smooth);background:var(--ivory);border-radius:6px;position:relative;overflow:hidden}
+.toc-item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold);transform:scaleY(0);transition:transform 0.4s var(--transition-smooth);transform-origin:bottom}
+.toc-item:hover::before{transform:scaleY(1)}
+.toc-item:hover{border-color:var(--gold);transform:translateX(4px);box-shadow:0 4px 16px var(--shadow)}
+.toc-num{font-family:'Playfair Display',serif;font-size:clamp(28px,3vw,40px);font-weight:700;color:var(--gold-dim);line-height:1;transition:color 0.3s;flex-shrink:0;width:50px;text-align:center}
+.toc-item:hover .toc-num{color:var(--gold)}
+.toc-text{flex:1}
+.toc-text h4{font-family:'Playfair Display',serif;font-size:clamp(14px,1.1vw,17px);font-weight:600;color:var(--wine-deep);margin-bottom:2px}
+.toc-text p{font-size:clamp(11px,0.8vw,12px);color:var(--text-light);line-height:1.4}
+.toc-icon{font-size:18px;color:var(--gold-dim);transition:all 0.3s}
+.toc-item:hover .toc-icon{color:var(--gold);transform:translateX(4px)}
+
+
+/* STATS - Keep numbers gold, section title white */
+.sd .sec-title{color:var(--ivory) !important}
+.sd .section-label{color:var(--gold-light) !important}
+.stats-item .lbl{color:rgba(255,255,255,0.6) !important;font-weight:400}
+
+</style>
+</head>
+<body>
+
+<div class="lb" id="lb"><span class="lb-c" id="lbc">&times;</span><img id="lbi" alt=""></div>
+<nav class="side-nav" id="sn"><a></a><a></a><a></a><a></a><a></a><a></a><a></a><a></a><a></a><a></a><a></a><a></a></nav>
+
+<div class="slides" id="sl">
+
+<!-- 1: HERO -->
+<section class="slide hero" data-i="0">
+  <div class="container"><div class="sc" style="text-align:center">
+    <div class="hero-inner">
+      <div class="hero-name stg">田雪卓</div>
+      <div class="hero-en stg">Tian Xuezhuo</div>
+      <div class="hero-line stg"><span></span><i></i><span></span></div>
+      <div class="hero-sub stg">一个具备商业思维的品牌人</div>
+      <div class="hero-desc stg">在品牌力形成与短期销售业绩增长中，探索出<strong>爆品突破 → 产品矩阵 → 营销矩阵 → 品牌力</strong>的路径</div>
+      <div class="hero-line stg"><span></span><i></i><span></span></div>
+      
+      
+      <div class="hero-stats stg">
+        <div class="hero-stat"><div class="n">1.5亿</div><div class="d"></div><div class="l">操盘GMV（C端+B端）</div></div>
+        <div class="hero-stat"><div class="n">13&times;</div><div class="d"></div><div class="l">内容最高ROI</div></div>
+        <div class="hero-stat"><div class="n">8款</div><div class="d"></div><div class="l">新品0-1</div></div>
+        <div class="hero-stat"><div class="n">4场</div><div class="d"></div><div class="l">大型Campaign</div></div>
+      </div>
+      
+    </div>
+  </div></div>
+</section>
+
+<!-- 2: ABOUT -->
+<section class="slide" data-i="1" id="toc">
+  <div class="container"><div class="sc">
+    <div class="toc">
+      <div class="sec-label stg" style="text-align:center">Contents</div>
+      <div class="toc-title stg">内容目录</div>
+      <div class="gold-line c stg"></div>
+      <p class="toc-sub stg">点击任意板块直接跳转</p>
+      <div class="toc-grid stg">
+        <div class="toc-item" onclick="document.getElementById('sl').children[2].scrollIntoView({behavior:'smooth'})">
+          <div class="toc-num">01</div>
+          <div class="toc-text"><h4>个人简介</h4><p>About · 品牌营销专家</p></div>
+          <div class="toc-icon">&rarr;</div>
+        </div>
+        <div class="toc-item" onclick="document.getElementById('sl').children[3].scrollIntoView({behavior:'smooth'})">
+          <div class="toc-num">02</div>
+          <div class="toc-text"><h4>核心战绩</h4><p>Core Metrics · 数据成果</p></div>
+          <div class="toc-icon">&rarr;</div>
+        </div>
+        <div class="toc-item" onclick="document.getElementById('sl').children[4].scrollIntoView({behavior:'smooth'})">
+          <div class="toc-num">03</div>
+          <div class="toc-text"><h4>新品0-1上市操盘</h4><p>NPI · 产品案例展示</p></div>
+          <div class="toc-icon">&rarr;</div>
+        </div>
+        <div class="toc-item" onclick="document.getElementById('sl').children[7].scrollIntoView({behavior:'smooth'})">
+          <div class="toc-num">04</div>
+          <div class="toc-text"><h4>品牌整合营销</h4><p>Integrated Marketing</p></div>
+          <div class="toc-icon">&rarr;</div>
+        </div>
+
+        <div class="toc-item" onclick="document.getElementById('sl').children[11].scrollIntoView({behavior:'smooth'})">
+          <div class="toc-num">05</div>
+          <div class="toc-text"><h4>品牌战略搭建</h4><p>Brand Building · VI · 专利</p></div>
+          <div class="toc-icon">&rarr;</div>
+        </div>
+        <div class="toc-item" style="grid-column:1/-1;max-width:400px;margin:0 auto" onclick="document.getElementById('sl').children[12].scrollIntoView({behavior:'smooth'})">
+          <div class="toc-num">06</div>
+          <div class="toc-text"><h4>联系我</h4><p>Contact</p></div>
+          <div class="toc-icon">&rarr;</div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<section class="slide" data-i="2">
+  <div class="container"><div class="sc">
+    <div class="about-grid">
+      <div class="about-text stg">
+        <div class="sec-label">About</div>
+        <h2 class="sec-title">一个想要成为下一个长青品牌的建设者</h2>
+        <div class="gold-line"></div>
+        <p style="font-size:clamp(14px,1.2vw,18px);margin-bottom:14px"><strong class="hl">品牌营销专家</strong> · <strong class="hl">0-1-10</strong></p>
+        <p>我是田雪卓，一个想要成为下一个长青品牌的建设者与参与者的品牌营销专家。</p>
+        <p>从投行研究所到普华永道战略咨询，培养了自己商业思维和价值评估视野，又因为自己深受痘肌敏感肌的困扰，在自己身上发掘了商机，后来4年的时间有幸参与了国货功效护肤品牌0-1-10崛起的全过程，从0-1跑通：<strong class="hl">流量、商品、转化、品牌商业全闭环</strong>，每一个环节都深度参与，后来把从各行业中最卷的美妆护肤赛道实战实践出来的营销SOP迁移至新能源行业，降维赋能，战绩可查。</p>
+        <p>在29岁，以10年的职业生涯规划为终点，想在护肤/时尚领域，充分发挥自己的<strong class="hl">商业思维、产品E2E与品牌营销能力</strong>，开启本次求职之旅。</p>
+      </div>
+      <div class="about-photos stg">
+        <div class="fr"><img src="assets/about_photo_new.jpg" alt="" loading="lazy"></div>
+        <div class="fr"><img src="assets/photo_me_new2.jpg" alt="" loading="lazy"></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 3: STATS -->
+<section class="slide sd" data-i="3">
+  <div class="container"><div class="sc" style="text-align:center">
+    <div class="sec-label stg" style="color:var(--gold-dim)">Core Metrics</div>
+    <h2 class="sec-title stg">核心战绩</h2>
+    <div class="gold-line c stg"></div>
+    <div class="stats-grid">
+      <div class="stats-item stg"><div class="num"><span class="ctr" data-n="1.5">1.5</span><span class="u">亿元</span></div><div class="d"></div><div class="lbl">操盘品牌年度GMV<br>从0突破至1.5亿元（C端+B端）</div></div>
+      <div class="stats-item stg"><div class="num"><span class="ctr" data-n="13">13</span><span class="u">&times;</span></div><div class="d"></div><div class="lbl">抖音内容最高曝光<br>400万</div></div>
+      <div class="stats-item stg"><div class="num"><span class="ctr" data-n="3000">3000</span><span class="u">w</span></div><div class="d"></div><div class="lbl">累计操盘预算</div></div>
+      <div class="stats-item stg"><div class="num"><span class="ctr" data-n="8">8</span><span class="u">款</span></div><div class="d"></div><div class="lbl">新品0-1<br>E2E全链路操盘</div></div>
+      <div class="stats-item stg"><div class="num">4<span class="u">场</span></div><div class="d"></div><div class="lbl">持续完成品牌升级<br>与用户心智占领</div></div>
+      <div class="stats-item stg"><div class="num"><span class="ctr" data-n="900">900</span><span class="u">+篇</span></div><div class="d"></div><div class="lbl">高输出<br>高爆文率</div></div>
+    </div>
+    <div class="stg" style="margin-top:16px">
+      <p style="font-family:'Playfair Display',serif;font-size:clamp(12px,1vw,15px);font-style:italic;color:rgba(232,213,163,0.55)">"用节奏与内容撬动流量，用投放杠杆流量"</p>
+    </div>
+  </div></div>
+</section>
+
+<!-- 4: NPI -->
+<section class="slide" data-i="4">
+  <div class="container"><div class="sc">
+    <div class="sec-label stg">New Product Introduction</div>
+    <h2 class="sec-title stg">新品0-1上市操盘</h2>
+    <p class="sec-sub stg" style="font-size:clamp(13px,1vw,15px);color:var(--text-mid);line-height:1.7;margin-top:6px">从用户洞察到产品定义、研发共创与注册/备案、销售赋能与渠道策略、营销策略与VOC迭代，为品牌每一款产品的商业化结果负责，沉淀出：<strong>「正确的产品定位」&times;「产品力」&times;「正确的营销策略」</strong>，打造爆品方法论。</p>
+    <div class="gold-line stg"></div>
+    <div class="npi-grid stg">
+      <img src="assets/prod_01.jpg" alt="" loading="lazy" onclick="olb(this.src)">
+      <img src="assets/prod_02.jpg" alt="" loading="lazy" onclick="olb(this.src)">
+      <img src="assets/prod_05.jpg" alt="" loading="lazy" onclick="olb(this.src)">
+      <img src="assets/prod_06.jpg" alt="" loading="lazy" onclick="olb(this.src)">
+    </div>
+    <div class="case-grid stg">
+      <div class="case-info">
+        <div class="ct">Case 01</div>
+        <h3>苦参肌肽冰晶术后修复膜</h3>
+        <p class="desc">在营销预算从200万砍半至100万的极限条件下，通过差异化产品卡位与资源重组实现爆发增长。定位"1小时即刻退红消肿"果冻膜新剂型。冷启动期0成本以私域UGC撬动10万曝光 → 抖音测出"爆改视频"内容模型 → 投放放大至250万曝光 → 直播矩阵持续转化的完整组合拳，验证了<strong>产品定位&times;产品力&times;营销节奏</strong>的爆品逻辑。</p>
+        <div class="case-res">
+          <div class="r"><div class="n">7&times;</div><div class="l">ROI</div></div>
+          <div class="r"><div class="n">250万</div><div class="l">3月GMV</div></div>
+          <div class="r"><div class="n">+6%</div><div class="l">市占率</div></div>
+        </div>
+      </div>
+      <div class="case-img"><img src="assets/case1_bingjingmo.jpg" alt="" loading="lazy" onclick="olb(this.src)"></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 5: CASE 2 -->
+<section class="slide" data-i="5">
+  <div class="container"><div class="sc">
+    <div class="sec-label stg">Case 02</div>
+    <div class="case-grid stg">
+      <div class="case-img"><img src="assets/case2_malassezia.jpg" alt="" loading="lazy" onclick="olb(this.src)"></div>
+      <div class="case-info">
+        <h3>马拉色菌中胚复配活性溶液</h3>
+        <p class="desc">回归产品线坐标系，锚定"中胚层菌群调节+屏障修护"方向。通过竞品分析与用户VOC反向验证需求。与研发博弈坚守功效底线，通过包材成本控制释放利润空间。卖点分层提炼——从核心"让你每一个毛孔都不长痘"到疗程效果分阶段表达。院线中胚祛痘项目，填补品牌在痘肌敏感肌赛道的产品矩阵空白。</p>
+        <div class="case-res">
+          <div class="r"><div class="n">2&times;</div><div class="l">GMV翻倍</div></div>
+          <div class="r"><div class="n">2-5&times;</div><div class="l">客单价提升</div></div>
+          <div class="r"><div class="n">—</div><div class="l">万金油项目</div></div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+
+
+
+
+</section>
+
+<section class="slide" data-i="6">
+  <div class="container"><div class="sc" style="max-width:800px">
+    <div class="sec-label stg">Integrated Marketing</div>
+    <h2 class="sec-title stg">品牌整合营销</h2>
+    <div class="gold-line stg"></div>
+    <p class="stg" style="font-family:'Playfair Display',serif;font-size:clamp(13px,1.1vw,16px);color:var(--text-mid);font-style:italic;line-height:1.8;margin-top:16px">全面打通线上线下品牌活动，完成社媒触达、销售转化、复购闭环链路，统一品牌全域视觉、叙事、营销节奏，实现&ldquo;品效合一&rdquo;，构建行业内差异化的营销体系，实现&ldquo;Social and E-commerce一体化&rdquo;，为品牌沉淀数字资产与背书。</p>
+  </div></div>
+</section>
+
+<section class="slide" data-i="7">
+  <div class="container"><div class="sc">
+    <div class="cam-head stg"><div class="ch">Channel 01</div><h3>小红书内容矩阵</h3><p>建立品牌小红书平台金字塔模型——<strong>品牌官号+KOL/KOC背书与转化+UGC铺底被看见被证明</strong>，平均曝光量2,000+，爆文率20%，CPE4.1，行业领先。</p></div>
+    <div class="cam-grid stg">
+      <img src="assets/xhs_1.jpg" alt="" loading="lazy" onclick="olb(this.src)">
+      <img src="assets/xhs_2.jpg" alt="" loading="lazy" onclick="olb(this.src)">
+      <img src="assets/xhs_3.jpg" alt="" loading="lazy" onclick="olb(this.src)">
+      <img src="assets/xhs_4.jpg" alt="" loading="lazy" onclick="olb(this.src)">
+      <img src="assets/xhs_5.jpg" alt="" loading="lazy" onclick="olb(this.src)">
+      <img src="assets/xhs_6.jpg" alt="" loading="lazy" onclick="olb(this.src)">
+      <img src="assets/xhs_7.jpg" alt="" loading="lazy" onclick="olb(this.src)">
+      <img src="assets/xhs_8.png" alt="" loading="lazy" onclick="olb(this.src)">
+    </div>
+  </div></div>
+</section>
+
+<!-- 7: DOUYIN -->
+<section class="slide" data-i="8">
+  <div class="container"><div class="sc">
+    <div class="cam-head stg"><div class="ch">Channel 02</div><h3>抖音短视频内容矩阵</h3><p>搭建品牌短视频内容矩阵，沉淀品牌内容资产，首创行业<strong>「爆改」类视频</strong>内容玩法，带动用户AOV提高<strong>3-5倍</strong>。</p></div>
+    <div class="cam-grid stg">
+      <img src="assets/dy_3.jpg" alt="" loading="lazy" onclick="olb(this.src)">
+      <img src="assets/dy_4.jpg" alt="" loading="lazy" onclick="olb(this.src)">
+      <img src="assets/dy_5.jpg" alt="" loading="lazy" onclick="olb(this.src)">
+      <img src="assets/dy_6.jpg" alt="" loading="lazy" onclick="olb(this.src)">
+      <img src="assets/dy_7.png" alt="" loading="lazy" onclick="olb(this.src)">
+    </div>
+  </div></div>
+</section>
+
+<!-- 8: LIVE + IP -->
+<section class="slide" data-i="9">
+  <div class="container"><div class="sc">
+    <div class="cam-head stg"><div class="ch">Channel 03</div><h3>直播矩阵</h3><p>为品牌搭建直播矩阵，自上而下，搭建品牌官方直播间与IP联合形式，达播，自播间矩阵，ROI至高达<strong>13倍</strong>。在平台对类目严格限制背景下，累计妥善处理客诉<strong>728例</strong>，客户满意度<strong>89%</strong>。为品牌测试出4步成交高客单SOP，AOV1000-2000元，行业现象级。</p></div>
+    <div class="cam-grid stg">
+      <img src="assets/live_1.png" alt="" loading="lazy" onclick="olb(this.src)">
+      <img src="assets/live_2.png" alt="" loading="lazy" onclick="olb(this.src)">
+      <img src="assets/live_3.jpg" alt="" loading="lazy" onclick="olb(this.src)">
+      <img src="assets/live_4.jpg" alt="" loading="lazy" onclick="olb(this.src)">
+      <img src="assets/live_5.png" alt="" loading="lazy" onclick="olb(this.src)">
+      <img src="assets/live_6.png" alt="" loading="lazy" onclick="olb(this.src)">
+    </div>
+    <div class="cam-head stg" style="margin-top:16px"><div class="ch">Channel 04</div><h3>品牌IP矩阵</h3><p>在品牌升级Campaign中，确定<strong>"品牌代言人+品牌形象大使"</strong>模型，为品牌确定<strong>"大连理工生物工程博士团队背书+品牌自有IP"</strong>，成功将旗下IP打造为区域垂类领域<strong>3大代表性人物之一</strong>。</p></div>
+
+  </div></div>
+</section>
+
+<!-- 9: BRAND -->
+<section class="slide" data-i="10">
+  <div class="container"><div class="sc">
+    <div class="sec-label stg">Brand Building</div>
+    <h2 class="sec-title stg">品牌战略搭建</h2>
+    <div class="gold-line stg"></div>
+    <div class="brand-scroll stg">
+      <div class="brand-sub">
+        <h3><span class="n">1</span>品牌定位</h3>
+        <div class="txt">围绕"皮肤生态学"锚定品牌差异化定位，以"让皮肤回归本源"为核心主张，形成<strong>祛痘—修护—抗衰</strong>递进式品牌价值体系。明确目标人群为痘肌敏感肌用户，输出完整品牌手册，系统梳理核心理念与价值主张。主导品牌故事挖掘与多场景文案撰写。建立品牌危机预警机制，数十次转危为机。从投行战略咨询视角审视品牌价值，驱动To C → To B → IPO路线。</div>
+      </div>
+      <div class="brand-sub">
+        <h3><span class="n">2</span>产品线规划</h3>
+        <div class="txt">确定以痘肌敏感肌用户为核心，规划覆盖<strong>祛痘、痘印、修护、抗衰、美白</strong>等功效的差异化产品矩阵，解决「肤质」「肤感」「肤龄」三层需求。为品牌搭建<strong>爆品开发四象限模型</strong>：先后成功卡位（1）痘敏肌用户净颜、舒敏、保湿、修护四合一需求，开发【净颜精华液】成为大单品，好评率90%；（2）术后修护场景，开发【苦参肌肽冰晶术后修复膜】带领品牌打造除痘肌外的第二增长曲线。8款产品0-1全链路开发及商业化落地。</div>
+        <div class="brand-g" style="margin-top:5px"><img src="assets/brand_new.jpg" alt="" onclick="olb(this.src)"></div>
+        
+      </div>
+      <div class="brand-sub">
+        <h3><span class="n">3</span>VI设计 &amp; 品牌资产</h3>
+        <div class="txt">主导品牌线上线下一体化<strong>视觉VI系统</strong>设计、包装设计和品牌视觉语言，融合美妆行业属性与品牌理念，通过高端视觉质感塑造品牌形象。输出完整32页品牌战略手册，建立品牌资产标准化体系。</div>
+        <div class="brand-g g3"><img src="assets/vi_01.jpg" alt="" onclick="olb(this.src)"><img src="assets/vi_02.jpg" alt="" onclick="olb(this.src)"><img src="assets/vi_05.jpg" alt="" onclick="olb(this.src)"><img src="assets/vi_06.jpg" alt="" onclick="olb(this.src)"><img src="assets/vi_07.jpg" alt="" onclick="olb(this.src)"><img src="assets/vi_08.jpg" alt="" onclick="olb(this.src)"><img src="assets/vi_09.jpg" alt="" onclick="olb(this.src)"><img src="assets/vi_03.png" alt="" onclick="olb(this.src)"></div>
+      </div>
+      <div class="brand-sub">
+        <h3><span class="n">4</span>品牌背书与专利</h3>
+        <div class="txt">品牌研发过程中积累的核心技术发明专利，涵盖祛痘、修护、抗衰等功效成分及其制备工艺，构建品牌技术壁垒与差异化竞争力。大连理工研究院联合研发、科丝美诗工厂战略投资，科研与供应链双重加持。</div>
+        <div class="ego">
+          <div><h4>奥运联名</h4><p>品牌明星背书</p><img src="assets/endorse_star.jpeg" alt="" onclick="olb(this.src)"></div>
+          <div><h4>国家认证</h4><p>企业背书</p><img src="assets/endorse_co.png" alt="" onclick="olb(this.src)"></div>
+          <div><h4>大连理工·科丝美诗</h4><p>产品背书</p><img src="assets/patent_01.png" alt="" onclick="olb(this.src)"></div>
+        </div>
+        <div class="brand-g" style="margin-top:5px"><img src="assets/patent_03.png" alt="" onclick="olb(this.src)"><img src="assets/patent_04.png" alt="" onclick="olb(this.src)"><img src="assets/patent_05.png" alt="" onclick="olb(this.src)"><img src="assets/patent_06.png" alt="" onclick="olb(this.src)"></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 10: CONTACT -->
+<section class="slide sd contact" data-i="11">
+  <div class="container"><div class="sc">
+    <div class="c-title stg">期待与您共创下一个长青品牌</div>
+    <div class="c-sub stg">I look forward to building the next enduring brand with you</div>
+    <div class="hero-line stg" style="justify-content:center"><span></span><i></i><span></span></div>
+    <div class="stg" style="margin-top:10px">
+      <p style="font-size:13px;color:rgba(232,213,163,0.85);margin-bottom:10px">您正在寻找品牌营销、产品营销、整合营销的候选人吗？</p>
+      <p>田雪卓 &middot; Tian Xuezhuo</p>
+      <p><a href="tel:+8618846165837">+86 188 4616 5837</a></p>
+      <p><a href="mailto:Lynn_0609@163.com">Lynn_0609@163.com</a></p>
+      <p style="font-size:11px;opacity:0.5;margin-top:4px">武汉 &middot; 可接受北京 / 上海 / 广州 / 成都</p>
+    </div>
+    <a href="mailto:Lynn_0609@163.com" class="c-cta stg"><span>联系我</span></a>
+    <div class="c-footer stg">&copy; 2026 Tian Xuezhuo &middot; 品牌营销作品集</div>
+  </div></div>
+</section>
+
+</div>
+
+<script>
+// Lightbox
+function olb(s){document.getElementById('lbi').src=s;document.getElementById('lb').classList.add('active');document.body.style.overflow='hidden'}
+function clb(){document.getElementById('lb').classList.remove('active');document.body.style.overflow=''}
+document.getElementById('lbc').onclick=clb;
+document.getElementById('lb').onclick=function(e){if(e.target===this)clb()};
+document.onkeydown=function(e){if(e.key==='Escape')clb()};
+
+// Slide system
+var sl=document.getElementById('sl'),ss=document.querySelectorAll('.slide'),nv=document.querySelectorAll('.side-nav a');
+var tk=0,ai=-1;
+
+sl.addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(function(){upd();tk=0})}});
+
+function upd(){
+  var st=sl.scrollTop,vh=sl.clientHeight;
+  var ms=st+vh*0.4;
+  ss.forEach(function(s,i){
+    var o=s.offsetTop,b=o+s.offsetHeight,a=ms>=o&&ms<b;
+    s.classList.toggle('active',a);
+    if(a&&i!==ai){ai=i;nv.forEach(function(n,j){n.classList.toggle('active',j===i)})}
+  });
+}
+
+nv.forEach(function(a,i){a.onclick=function(){ss[i].scrollIntoView({behavior:'smooth',block:'start'})}});
+
+// Animated counters with smooth easing
+var cntDone={};
+setInterval(function(){
+  document.querySelectorAll('.ctr').forEach(function(el){
+    if(cntDone[el])return;
+    var slide=el.closest('.slide');
+    if(slide&&!slide.classList.contains('active'))return;
+    cntDone[el]=true;
+    var t=el.getAttribute('data-n');
+    if(t==='1.5'){el.textContent='1.5';return}
+    var target=parseInt(t);
+    if(isNaN(target)||target===0){el.textContent=t||'0';return}
+    var d=1400,s=performance.now();
+    function step(n){
+      var p=Math.min((n-s)/d,1);
+      var eased=1-Math.pow(1-p,3);
+      el.textContent=Math.round(eased*target).toLocaleString();
+      if(p<1)requestAnimationFrame(step);
+      else el.textContent=target.toLocaleString();
+    }
+    requestAnimationFrame(step);
+  });
+},200);
+
+// 3D tilt on images
+document.querySelectorAll('.case-img, .npi-grid img, .cam-grid img, .brand-g img').forEach(function(el){
+  el.addEventListener('mousemove',function(e){
+    if(e.target.closest('.lb'))return;
+    var r=this.getBoundingClientRect();
+    var x=(e.clientX-r.left)/r.width-0.5;
+    var y=(e.clientY-r.top)/r.height-0.5;
+    this.style.transform='perspective(700px) rotateY('+(x*6)+'deg) rotateX('+(-y*6)+'deg) translateZ(10px)';
+  });
+  el.addEventListener('mouseleave',function(){
+    this.style.transform='perspective(700px) rotateY(0deg) rotateX(0deg) translateZ(0)';
+  });
+});
+
+// Gold shimmer on stats items
+document.querySelectorAll('.stats-item').forEach(function(el,i){
+  el.addEventListener('mouseenter',function(){
+    this.style.transition='all 0.4s cubic-bezier(0.16,1,0.3,1)';
+  });
+});
+
+// Scroll progress update
+function updateProgress(){
+  var st=sl.scrollTop,vh=sl.clientHeight,sh=sl.scrollHeight;
+  var pct=sh>vh?(st/(sh-vh))*100:0;
+  document.querySelector('.progress-bar').style.height=pct+'%';
+}
+
+sl.addEventListener('scroll',function(){
+  if(!tk){requestAnimationFrame(function(){updateProgress()})}
+});
+
+ss[0].classList.add('active');
+upd();
+
+// Ambient glow following mouse on hero
+(function(){
+  var ambient=document.createElement('div');
+  ambient.className='hero-ambient';
+  var hero=document.querySelector('.hero');
+  if(hero){
+    hero.style.position='relative';
+    hero.appendChild(ambient);
+    hero.addEventListener('mousemove',function(e){
+      var r=hero.getBoundingClientRect();
+      ambient.style.left=(e.clientX-r.left)+'px';
+      ambient.style.top=(e.clientY-r.top)+'px';
+    });
+  }
+})();
+
+// Parallax effect on scrolling
+(function(){
+  var slides=document.querySelectorAll('.slide');
+  sl.addEventListener('scroll',function(){
+    var st=sl.scrollTop;
+    slides.forEach(function(s,i){
+      var rect=s.getBoundingClientRect();
+      var center=rect.top+rect.height/2;
+      var viewCenter=window.innerHeight/2;
+      var offset=(center-viewCenter)*0.03;
+      var imgs=s.querySelectorAll('.case-img img,.about-photos img');
+      imgs.forEach(function(img){
+        img.style.transform='translateY('+offset+'px)';
+      });
+    });
+  });
+})();
+
+// Add glow-hover class to interactive cards
+document.querySelectorAll('.case-res .r,.stats-item,.ego>div,.hero-stat').forEach(function(el){
+  el.classList.add('glow-hover');
+});
+
+// Keyboard hint
+var hint=document.createElement('div');
+hint.className='kb-hint';
+hint.innerHTML='<kbd>&larr;</kbd> <kbd>&rarr;</kbd> navigate with keyboard';
+document.body.appendChild(hint);
+
+
+// Enhanced lightbox with gallery navigation
+var lbImgs=[];
+var lbIdx=0;
+
+// Collect all gallery images
+function buildGallery(){
+  lbImgs=[];
+  document.querySelectorAll('.cam-grid img,.npi-grid img,.brand-g img,.case-img img,.about-photos img').forEach(function(img){
+    lbImgs.push(img.src);
+  });
+}
+
+function olb(s){
+  buildGallery();
+  lbIdx=lbImgs.indexOf(s);
+  if(lbIdx<0)lbIdx=0;
+  showLb();
+  document.getElementById('lb').classList.add('active');
+  document.body.style.overflow='hidden';
+}
+
+function showLb(){
+  document.getElementById('lbi').src=lbImgs[lbIdx];
+  var counter=document.getElementById('lbCounter');
+  if(counter)counter.textContent=(lbIdx+1)+' / '+lbImgs.length;
+}
+
+function lbNav(dir){
+  lbIdx+=dir;
+  if(lbIdx<0)lbIdx=lbImgs.length-1;
+  if(lbIdx>=lbImgs.length)lbIdx=0;
+  showLb();
+}
+
+// Add navigation to lightbox
+(function(){
+  var lb=document.getElementById('lb');
+  var prev=document.createElement('div');
+  prev.className='lb-nav lb-prev';
+  prev.innerHTML='&#8592;';
+  prev.onclick=function(e){e.stopPropagation();lbNav(-1)};
+  lb.appendChild(prev);
+  
+  var next=document.createElement('div');
+  next.className='lb-nav lb-next';
+  next.innerHTML='&#8594;';
+  next.onclick=function(e){e.stopPropagation();lbNav(1)};
+  lb.appendChild(next);
+  
+  var counter=document.createElement('div');
+  counter.className='lb-counter';
+  counter.id='lbCounter';
+  counter.textContent='0 / 0';
+  lb.appendChild(counter);
+})();
+
+// Keyboard navigation for lightbox
+document.addEventListener('keydown',function(e){
+  if(!document.getElementById('lb').classList.contains('active'))return;
+  if(e.key==='ArrowRight')lbNav(1);
+  if(e.key==='ArrowLeft')lbNav(-1);
+});
+
+</script>
+</body>
+</html>
